@@ -102,6 +102,7 @@ GENERATION_DROP = frozenset({
     "last_debug_state_key", "last_pending_log", "bve_door_close_time_ms", "is_base_off", "is_time_off",
     "turnback_machine",             # the pseudo-turnback chain machine (created on first use by scoring_logic.turnback_machine_of): a new scenario instance starts without it
     "route_pairset",                # Stage TB-E: the state of the route pair set (route_pairset.RoutePairSetHolder): a new scenario instance starts UNAVAILABLE
+    "ground_limit_memory",          # the ground limits seen ahead (scoring_logic.remember_ground_limits; Owner 2026-11-24): a new scenario instance starts without them
 })
 
 # the user's settings, the window state, the infrastructure and the input-hold bookkeeping: deliberately NOT discarded with a generation

@@ -87,7 +87,7 @@
     {"set": "python", "path": "main.py", "blob_sha256": "03F145EEC28F107CF7EB04A024D38F288160614073AF8647D406FA9A369D2CCA", "blob_size": 216441, "blob_eol": "lf"},
     {"set": "python", "path": "managed_app_directory.py", "blob_sha256": "7B77DA8C4D04B32603AE7BFFAA1A74FCE07253B1BE2084ECB11EBBE5B46DCA8A", "blob_size": 12303, "blob_eol": "lf"},
     {"set": "python", "path": "managed_hud.py", "blob_sha256": "C7D67EBFDA7F53228067E32EDD6FF02593F73F0CC5C1479B935E8574466377CA", "blob_size": 60194, "blob_eol": "lf"},
-    {"set": "python", "path": "managed_input.py", "blob_sha256": "3223B52BA7BBFE12A451AE49744EDC578551E91FF5A8DD5811C49A55A9B5BE07", "blob_size": 46020, "blob_eol": "lf"},
+    {"set": "python", "path": "managed_input.py", "blob_sha256": "E3DC8665D942B4231583A67B77303DCE9A05B7E0D845EC5EF239B7F65C345298", "blob_size": 46189, "blob_eol": "lf"},
     {"set": "python", "path": "managed_mode.py", "blob_sha256": "8ACE27B1D4F3BF904E9666DFE2FF6BFD397F716A27823B2756D31D06CFD892E2", "blob_size": 30132, "blob_eol": "lf"},
     {"set": "python", "path": "managed_state.py", "blob_sha256": "4496E4C69AFD08EDA8F3812F8A7801B396A99AE3714B76C02DC79F3E6B2B5259", "blob_size": 20828, "blob_eol": "lf"},
     {"set": "python", "path": "menu_ui.py", "blob_sha256": "4B61AE453C032846EB0FA400CF28E4BD566BDC3EE45CA141265C02137318F747", "blob_size": 116942, "blob_eol": "lf"},
@@ -97,7 +97,7 @@
     {"set": "python", "path": "pseudo_turnback_contract.py", "blob_sha256": "A85E49C4980818DC84FBE68EB73D51877781314C2616DDF1503268D8833E21E4", "blob_size": 4198, "blob_eol": "lf"},
     {"set": "python", "path": "pseudo_turnback_machine.py", "blob_sha256": "D3440A69BC83BA5FB27F4EB4029C2712796B66E8B4EECF3647E5748151EB8CC1", "blob_size": 24005, "blob_eol": "lf"},
     {"set": "python", "path": "route_pairset.py", "blob_sha256": "B3BDDEA71BDEA7850CE785DF13D42A8FABB29FE4B5B373A5089CA57547D8C695", "blob_size": 16462, "blob_eol": "lf"},
-    {"set": "python", "path": "scoring_logic.py", "blob_sha256": "189E49E67C3A1872F1E9DE547C7A602F238CD7AFA5322B7CA461CA0B21A0C2F7", "blob_size": 148833, "blob_eol": "lf"},
+    {"set": "python", "path": "scoring_logic.py", "blob_sha256": "D2310596EE57C706DF6FA91B590D1B83220D2309A399F13F09CA32D1135F399A", "blob_size": 152815, "blob_eol": "lf"},
     {"set": "python", "path": "scoring_settings.py", "blob_sha256": "4A96A29D7BACCC75D6EC7B9D253EF9999AE62E51AD9C74FBFF2D21EAB5B8DD87", "blob_size": 4663, "blob_eol": "lf"},
     {"set": "python", "path": "speed_limit_probe.py", "blob_sha256": "180B531A2ED36B93D270884EE9277C48E7EE88EBD9AC99F967E563360CB23096", "blob_size": 6790, "blob_eol": "lf"},
     {"set": "python", "path": "station_identity.py", "blob_sha256": "4D0E6E5A5AACF93D379735F485AEC66FC48C8F0F0C5B04805DC86CAB230BE3B5", "blob_size": 44027, "blob_eol": "lf"},
@@ -142,5 +142,5 @@
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryContract.cs", "blob_sha256": "D5E4AAB343C9BB6145CDFDE9226C1871BDDAD1D4EAE503D368C5841922D966D8", "blob_size": 9030, "blob_eol": "lf"},
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryDirectoryReader.cs", "blob_sha256": "9D6C47493457FD840E8CA5186C8E16181F0B5CF85C10721087C9098DD6644680", "blob_size": 6615, "blob_eol": "lf"}
   ],
-  "fingerprint": "D4D3A277738FCDCBA93606C66541231AB33BD14F3FD922CA0C07DE273976FC0A"
+  "fingerprint": "C37C220A1F80BACAD0CDA946D336647025CFA410F4BFD0A6279BF3F81738FCD7"
 }

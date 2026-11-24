@@ -237,6 +237,55 @@ def blue_covered_by_red_range(future_evals, raise_dist):
     return False
 
 
+def remember_ground_limits(memory, scenario_id, location, limits):
+    """The ground limits the train has seen ahead (MAPLIMITS: every element in (head, head + 3000], in location order) are kept, so that the elements now between the tail and the head
+    are known (the senders send only the elements AHEAD of the head). memory = {'sid', 'lo', 'hi', 'limits': {location: km/h}}; every element in (lo, hi] is known. A window that does not touch
+    the remembered range (a jump), or another scenario, starts a new memory. Returns the memory to keep."""
+    if memory is None or memory.get('sid') != scenario_id:
+        memory = {'sid': scenario_id, 'lo': None, 'hi': None, 'limits': {}}
+    if not limits:
+        return memory
+    last = max(loc for loc, _ in limits)
+    if memory['lo'] is None or location > memory['hi'] or last < memory['lo']:
+        memory = {'sid': scenario_id, 'lo': location, 'hi': last, 'limits': {}}
+    else:
+        memory['lo'] = min(memory['lo'], location)
+        memory['hi'] = max(memory['hi'], last)
+    for loc, val in limits:
+        memory['limits'][round(loc, 1)] = round(val, 1)
+    return memory
+
+
+def span_limit_rise(memory, location, train_length, head_limit, tail_limit, clear_dist, sig_limit, effective_limit, future_targets, tol=0.5):
+    """Tail wait (Owner 2026-11-24): the limit the blue announces is the LOWEST limit over the train's span (tail .. head) at the moment the tail leaves the current lowest zone, and its distance is the
+    head travel until that moment (not the head value at the point where the tail reaches the head's zone: 75 -> 90 -> '---' within one train must announce 90 first).
+    The elements between the tail and the head come from the memory (remember_ground_limits) and must agree with what the sender says (the head zone starts at tail + clear_dist with the head value,
+    nothing in the span is lower than tail_limit). Returns None when the span cannot be established (the caller keeps the head value, as before), otherwise (km/h, distance, type); a km/h that is not
+    higher than effective_limit means the limit does not rise before the tail reaches the head zone."""
+    if memory is None or memory.get('lo') is None or clear_dist <= 0.0:
+        return None
+    tail = location - train_length
+    clear_loc = tail + clear_dist
+    if memory['lo'] > tail or memory['hi'] < clear_loc - tol:
+        return None
+    span = sorted((loc, val) for loc, val in memory['limits'].items() if tail < loc <= clear_loc + tol)
+    if not span or abs(span[-1][0] - clear_loc) > tol or span[-1][1] != head_limit:
+        return None
+    if any(val < tail_limit for _, val in span) or (len(span) > 1 and span[-2][1] == head_limit):
+        return None
+    for i, (loc, _) in enumerate(span):
+        dist = loc - tail
+        low, low_type = min(val for _, val in span[i:]), "map"
+        for t_loc, t_val, t_type in future_targets:
+            if location < t_loc <= location + dist and t_val < low:
+                low, low_type = t_val, t_type
+        if sig_limit < low:
+            low, low_type = sig_limit, "signal"
+        if low > effective_limit:
+            return (low, dist, low_type)
+    return (effective_limit, 0.0, "map")
+
+
 def write_limit_debug_log(
     self,
     current_time,
@@ -2788,9 +2837,15 @@ def update_physics_and_scoring(self, current_time, dt):
 
     active_blue = None
     blue_suppressed = False
+    # tail wait: the blue announces the lowest limit over the train's span when the tail leaves the lowest zone, at the head travel until then (Owner 2026-11-24); the red above is not touched
+    self.ground_limit_memory = remember_ground_limits(getattr(self, 'ground_limit_memory', None), getattr(self, 'current_scenario_id', None), self.bve_location, self.bve_map_limits)
+    span_rise = span_limit_rise(self.ground_limit_memory, self.bve_location, self.bve_train_length, rnd_head_limit, rnd_tail_limit, self.bve_clear_dist, rnd_sig_limit, self.effective_limit, future_targets) if is_waiting_tail else None
+    if span_rise is not None:
+        target_val, rise_dist, target_type = span_rise
+        target_loc = self.bve_location + rise_dist
     if target_val > self.effective_limit:
         is_capped = (target_val != min(rnd_head_limit, rnd_sig_limit)) if is_waiting_tail else False
-        dist_for_blue = (target_loc - self.bve_location) if is_capped else max(1.0, self.bve_clear_dist)
+        dist_for_blue = (target_loc - self.bve_location) if (is_capped or span_rise is not None) else max(1.0, self.bve_clear_dist)
         active_blue = {'val': target_val, 'dist': max(1.0, dist_for_blue), 'type': target_type}
         # the limit rises inside the red range of a lower limit ahead: the red takes over before the raised limit can be used, so the blue is not shown (the red itself is not touched)
         if blue_covered_by_red_range(future_evals, active_blue['dist']):
