@@ -107,7 +107,7 @@
     {"set": "python", "path": "telemetry_dataplane_receiver.py", "blob_sha256": "7E651F9E2523F035C9A15ED1AF7A23EC8D373BDAB99B7085A8E9BA26521A44E9", "blob_size": 6601, "blob_eol": "lf"},
     {"set": "python", "path": "telemetry_gate.py", "blob_sha256": "F5A8044662CF636140215E81F1ADDB4581E1277B4EB91B1545DE326CD40E71AD", "blob_size": 10184, "blob_eol": "lf"},
     {"set": "python", "path": "telemetry_receiver_directory.py", "blob_sha256": "FC91A669753ADB33D48EB30C634377558509E53AB8A5FC4CF9131FBF141A89E1", "blob_size": 5469, "blob_eol": "lf"},
-    {"set": "python", "path": "utils.py", "blob_sha256": "B272B7159C38CA546CD32544E510F3920936DD07A598C22F04943054272ED5BE", "blob_size": 13375, "blob_eol": "lf"},
+    {"set": "python", "path": "utils.py", "blob_sha256": "47E8DF014A48FC9063C069E33851C403706B613AA9AB4FC121A5F5FD622FA3B9", "blob_size": 13665, "blob_eol": "lf"},
     {"set": "current", "path": "TsScoringPlugin/TsScoringPlugin/AtsLoggerPlugin.cs", "blob_sha256": "53396449EBDD0FB1025F0E9B6507F957653C0CBAFC5F6009A9FAA309AEDBA229", "blob_size": 384702, "blob_eol": "lf"},
     {"set": "current", "path": "TsScoringPlugin/TsScoringPlugin/Class1.cs", "blob_sha256": "C98ADBDD9112632630CBC89D92D53B71892DC8FA61C22F236AF679A9A5A7F641", "blob_size": 107117, "blob_eol": "lf"},
     {"set": "current", "path": "TsScoringPlugin/TsScoringPlugin/CurrentDataPlane.cs", "blob_sha256": "69E4C447357B9988363F14F87ED36A0BCC24934077821F8BD9BFD2DED81EDAEF", "blob_size": 30270, "blob_eol": "lf"},
@@ -142,5 +142,5 @@
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryContract.cs", "blob_sha256": "D5E4AAB343C9BB6145CDFDE9226C1871BDDAD1D4EAE503D368C5841922D966D8", "blob_size": 9030, "blob_eol": "lf"},
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryDirectoryReader.cs", "blob_sha256": "9D6C47493457FD840E8CA5186C8E16181F0B5CF85C10721087C9098DD6644680", "blob_size": 6615, "blob_eol": "lf"}
   ],
-  "fingerprint": "BFDE1D9C3C214EDB9ACAB97D52C85883AE362DC9940BF225B898821EACA645FB"
+  "fingerprint": "A0D8EB37FAAE35B864F1CF03912B82AB6F2761B2BE5A951E0F3620CBCF5E0C56"
 }

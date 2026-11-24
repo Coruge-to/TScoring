@@ -104,7 +104,7 @@ BASE_BLOBS = {
     "telemetry_dataplane_receiver.py": "87240b408cef4e70d3d31fccbc63292cb5f03ace",
     "telemetry_gate.py": "2e0c8b70041a1e9339c2fdf116edb7e57fce8219",
     "telemetry_receiver_directory.py": "5219d2940ca8b714fb999cae51341fc3881067d1",
-    "utils.py": "2e5230a4ea73eb74fb25ace7eff94cf1241cea9f",       # HUD UI rework (on purpose; Owner 2026-11-16, case C3-d): utils.glyph_tune_of / tuned_text_path / kerned_text_layout / kerned_text_width and draw_text_with_stroke(tune_glyphs, kern_positions); was 4605f161...
+    "utils.py": "da9504858f096af78c68ba02cc07884ba7e75442",       # the warning distance uses a continuous deceleration ramp 2.5 -> 3.5 km/h/s over a difference of 40 -> 60 km/h (on purpose; Owner 2026-11-24, plan B; tests/test_warning_distance_ramp.py); was 2e5230a4...  # HUD UI rework (on purpose; Owner 2026-11-16, case C3-d): utils.glyph_tune_of / tuned_text_path / kerned_text_layout / kerned_text_width and draw_text_with_stroke(tune_glyphs, kern_positions); was 4605f161...
     #        # 2026-11-08 (the pin moved, an intended change: formal LastStop BveG, CalcG / sway retired; was 4605f161...)       # 2026-11-08 (the pin moved, an intended change: display change (--- and plain description); was de2ed725...)
     "TsScoringPlugin/Handshake/Telemetry/Legacy/src/AssemblyInfo.cs": "1043057942f8d382c756af6dfbf5a9d4b74ef82d",
     "TsScoringPlugin/Handshake/Telemetry/Legacy/src/LegacyApi.cs": "ad9e2548d2713a72e05ba1a52ffe2a696a0c3b77",       # 2026-11-08 (the pin moved, an intended change: formal LastStop BveG, CalcG / sway retired; was 0a9a9b33...)

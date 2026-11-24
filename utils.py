@@ -192,10 +192,12 @@ def draw_text_with_stroke(painter, text, font, text_color, outline_color, x, y, 
 def calculate_warning_distance(current_speed, next_limit):
     if next_limit < current_speed:
         speed_diff = current_speed - next_limit
-        a_kmh = 3.5 if speed_diff >= 40.0 else 2.5
+        # the assumed deceleration grows continuously from 2.5 (difference <= 40 km/h) to 3.5 km/h/s (>= 60 km/h): no jump at 40 km/h, so a higher speed never gives a shorter
+        # warning, and no warning is shorter than with the former step (Owner 2026-11-24, plan B)
+        a_kmh = min(3.5, max(2.5, 2.5 + (speed_diff - 40.0) / 20.0))
         v0 = current_speed / 3.6
         v1 = next_limit / 3.6
-        a = a_kmh / 3.6 
+        a = a_kmh / 3.6
         decel_dist = (v0**2 - v1**2) / (2 * a)
         margin_dist = v0 * 5.0 
         return decel_dist, decel_dist + margin_dist
