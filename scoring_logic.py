@@ -2756,8 +2756,6 @@ def update_physics_and_scoring(self, current_time, dt):
             if val < peak_speed and val <= self.effective_limit:
                 if running_base_speed >= 999.0:
                     calc_v = max(self.bve_speed, val + 1.0)
-                    if self.prev_base_limit < 999.0 and self.bve_speed < self.prev_base_limit:
-                        calc_v = max(calc_v, self.prev_base_limit)
                 else:
                     calc_v = max(v_assumed, val + 1.0)
 
