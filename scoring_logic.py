@@ -2713,6 +2713,7 @@ def update_physics_and_scoring(self, current_time, dt):
 
     # 各制限候補の予告判定結果を収集する
     future_evals = []
+    cover_evals = []                # candidates EQUAL to the current limit: never a red, read only by option B (blue_covered_by_red_range)
     active_zone_end_dist = -1.0
     running_base_speed = base_limit
 
@@ -2752,7 +2753,7 @@ def update_physics_and_scoring(self, current_time, dt):
                     target_loc = loc
 
             # 直前の仮定速度を引き継ぎ、段階的な速度低下を前提に予告速度を計算する
-            if val < peak_speed and val < self.effective_limit:
+            if val < peak_speed and val <= self.effective_limit:
                 if running_base_speed >= 999.0:
                     calc_v = max(self.bve_speed, val + 1.0)
                     if self.prev_base_limit < 999.0 and self.bve_speed < self.prev_base_limit:
@@ -2762,6 +2763,11 @@ def update_physics_and_scoring(self, current_time, dt):
 
                 decel_dist, warn_dist = calculate_warning_distance(calc_v, val)
                 dist_to_limit = loc - self.bve_location
+                if val == self.effective_limit:
+                    # the same limit again after a higher one (60 -> '---' -> 60; Owner 2026-11-24): no red, but its red range covers a raise point inside it (option B).
+                    # (running_base_speed is not lowered by a value equal to the current limit, so nothing below is skipped)
+                    cover_evals.append({'dist': dist_to_limit, 'warn_dist': warn_dist})
+                    continue
 
                 urgency = dist_to_limit - decel_dist
                 is_warning = (dist_to_limit <= warn_dist)
@@ -2848,7 +2854,7 @@ def update_physics_and_scoring(self, current_time, dt):
         dist_for_blue = (target_loc - self.bve_location) if (is_capped or span_rise is not None) else max(1.0, self.bve_clear_dist)
         active_blue = {'val': target_val, 'dist': max(1.0, dist_for_blue), 'type': target_type}
         # the limit rises inside the red range of a lower limit ahead: the red takes over before the raised limit can be used, so the blue is not shown (the red itself is not touched)
-        if blue_covered_by_red_range(future_evals, active_blue['dist']):
+        if blue_covered_by_red_range(future_evals + cover_evals, active_blue['dist']):
             active_blue = None
             blue_suppressed = True
 

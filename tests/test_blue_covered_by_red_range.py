@@ -122,7 +122,7 @@ class B_Behaviour(unittest.TestCase):
             src = f.read()
         self.assertIn("def blue_covered_by_red_range(", src)
         i = src.index("    active_blue = {'val': target_val, 'dist': max(1.0, dist_for_blue), 'type': target_type}")
-        j = src.index("blue_covered_by_red_range(future_evals, ", i)
+        j = src.index("blue_covered_by_red_range(future_evals + cover_evals, ", i)      # (on purpose; Owner 2026-11-24: a limit EQUAL to the current one also covers, tests/test_blue_cover_not_lower.py)
         k = src.index("    # 制限速度診断に使用する現在の判定状態を保存する")
         self.assertTrue(i < j < k, "the rule is applied right after the blue candidate is built and before the display reads it")
         self.assertIsNone(re.search(r"active_red\s*=\s*None\s*\n\s*if .*blue_covered", src))

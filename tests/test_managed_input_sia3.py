@@ -1809,10 +1809,12 @@ class I_DesktopLogAndStaticGuards(unittest.TestCase):
         speed_limit_probe_eval_record = ("'decel_dist': decel_dist, 'urgency': urgency, 'type': l_type",)
         # Tail-wait blue from the span (on purpose; Owner 2026-11-24; tests/test_blue_span_rise.py): the distance of the blue is the head travel until the tail leaves the lowest zone when the span is known: the ONE old line (stripped) of the blue distance; the red, the scoring and the effective limit are untouched
         tail_wait_blue_span = ("dist_for_blue = (target_loc - self.bve_location) if is_capped else max(1.0, self.bve_clear_dist)",)
+        # Option B also covers with a limit EQUAL to the current one (on purpose; Owner 2026-11-24; tests/test_blue_cover_not_lower.py): the candidate condition of the loop (an equal one only reaches option B, never the red) and the option-B call
+        option_b_equal_cover = ("if val < peak_speed and val < self.effective_limit:", "if blue_covered_by_red_range(future_evals, active_blue['dist']):")
         self.assertEqual(removed, [l for l in removed if "from utils import" in l or l.strip("-").strip() in ("", ")", pid_d6_transport) + tbd_running_end_judgement + pseudo_turnback_a_seam + st2a_checkpoint_identity + st2b_retry_by_saved_index
                                    + st3d_request_by_the_one_builder + st2c_first_station_distance + timefix_b_departure_margins + timefix_b3_zero_speed_and_jump_boundary
                                    + close_range_shared_basic_braking_init + si_r5_2a_p03_target_index + si_r5_2b_arrival_target_index + si_r5_2c_departure_prev_target_index
-                                   + lc3b_same_time_history_replace + stage_tbh6_illegal_move_wording + formal_bveg_retired + initial_defaults_settings_reads + stage_f2_desktop_log_label + f2_rollback_message_lifetime + stop_range_official_half_open + backward_jump_lock_reads + label_width_364 + speed_limit_probe_eval_record + tail_wait_blue_span], removed)
+                                   + lc3b_same_time_history_replace + stage_tbh6_illegal_move_wording + formal_bveg_retired + initial_defaults_settings_reads + stage_f2_desktop_log_label + f2_rollback_message_lifetime + stop_range_official_half_open + backward_jump_lock_reads + label_width_364 + speed_limit_probe_eval_record + tail_wait_blue_span + option_b_equal_cover], removed)
 
     def test_the_scoring_function_bodies_are_ast_identical_to_the_baseline(self):
         old = git("show", BASELINE + ":scoring_logic.py")
