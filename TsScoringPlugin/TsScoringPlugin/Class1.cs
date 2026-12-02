@@ -302,6 +302,7 @@ namespace TsScoringPlugin
             try { if (udpClient != null) { udpClient.Close(); udpClient = null; } } catch { }
             try { if (udpReceiver != null) { udpReceiver.Close(); udpReceiver = null; } } catch { }
             try { if (jumpEndpoint != null) { jumpEndpoint.Dispose(); jumpEndpoint = null; } } catch { }
+            try { if (diagnostics != null) diagnostics.WriteRunEnd(); } catch { }      // Owner 2026-12-02: the clean-end mark of this plugin's log (only when nothing abnormal was logged)
         }
 
         /// <summary>

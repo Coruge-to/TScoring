@@ -615,6 +615,7 @@ namespace TSScoringPlugin.Handshake
                 ManualResetEvent signal;
                 lock (gate) { signal = wake; }
                 Obs("MONITOR_LOOP_BEGIN", "sinceEnabledMs=" + SinceEnabledMs(Stopwatch.GetTimestamp()));
+                ObservationLog.CleanUpFinishedRuns();   // Owner 2026-12-02: once per BVE process, on this thread (never the UI thread): the clean logs of finished runs go
 
                 // WaitOne returns true as soon as End() sets the signal, so the thread ends promptly; otherwise it ticks every CallerPollMs.
                 while (!signal.WaitOne(HandshakeTiming.CallerPollMs))

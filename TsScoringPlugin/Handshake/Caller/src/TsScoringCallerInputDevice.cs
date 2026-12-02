@@ -148,6 +148,7 @@ namespace TSScoringPlugin.Handshake
             try { if (closeObserver != null) { closeObserver.Dispose(); } } catch { }
             closeObserver = null;
             ObservationLog.Write("B", "F11_A2_INPUT_DISPOSE_END", "inst=" + instNo);
+            ObservationLog.WriteRunEnd("inst=" + instNo);   // Owner 2026-12-02: the clean-end mark (only when nothing abnormal was logged by the Caller)
         }
     }
 }

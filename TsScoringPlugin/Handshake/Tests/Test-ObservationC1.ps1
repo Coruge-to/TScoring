@@ -247,11 +247,11 @@ try {
     Check 'L5 four threads across both DLLs: 400 intact lines, none interleaved, one header' (($ev5.Count -eq 400) -and (@($ev5 | Where-Object { $_ -notmatch '^\d\d:\d\d:\d\d\.\d{3} q=\d+\.\d P=930008 S=(Caller|Bridge) T=B th=\d+ L5_WRITE k=\d+$' }).Count -eq 0) -and (@($l5 | Where-Object { $_ -like '# TScoring*' }).Count -eq 1))
 
     # L6: default path is the fixed Downloads file (nothing is written here)
-    $expectedDefault = Join-Path (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads') ('TSScoring-Phase-C1-Observation-P' + $PID + '.log')   # PID-S3 (on purpose): one file per BVE process; the reflected DefaultPath() uses this process id
+    $expectedDefault = Join-Path (Join-Path (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads') 'TScoring-Logs') ('TSScoring-Phase-C1-Observation-P' + $PID + '.log')   # PID-S3 (on purpose): one file per BVE process; the reflected DefaultPath() uses this process id. Owner 2026-12-02 (on purpose): the folder is Downloads\TScoring-Logs
     LogCfgBoth '' 0                                  # L5 left its fake pid (930008) in the test hook; clear it so DefaultPath() reports this process id (2026-11-18)
     $defC = $cLog.GetMethod('DefaultPath', $NPS).Invoke($null, @())
     $defB = $bLog.GetMethod('DefaultPath', $NPS).Invoke($null, @())
-    Check 'L6 both DLLs resolve the per-PID log path Downloads\TSScoring-Phase-C1-Observation-P<pid>.log (PID-S3)' (($defC -eq $expectedDefault) -and ($defB -eq $expectedDefault) -and ($defC -like ('*\Downloads\TSScoring-Phase-C1-Observation-P' + $PID + '.log')))
+    Check 'L6 both DLLs resolve the per-PID log path Downloads\TScoring-Logs\TSScoring-Phase-C1-Observation-P<pid>.log (PID-S3; folder 2026-12-02)' (($defC -eq $expectedDefault) -and ($defB -eq $expectedDefault) -and ($defC -like ('*\Downloads\TScoring-Logs\TSScoring-Phase-C1-Observation-P' + $PID + '.log')))
 
     # =================================================================================================================
     Write-Host '--- O: scenario observer (Track A candidates)'

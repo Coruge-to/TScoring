@@ -53,6 +53,13 @@ EVENT_VOCABULARY = {
     "TsScoringCallerInputDevice.cs": ("CALLER_CTOR_BEGIN", "CALLER_CTOR_END", "CALLER_LOAD_BEGIN", "CONFIGURE_CLOSED", "CONFIGURE_OPENED", "F11_A2_INPUT_DISPOSE_BEGIN", "F11_A2_INPUT_DISPOSE_END"),
     "ObservationLog.cs": ("LOG_CAP_REACHED",),
 }
+# Log folder + retention (Owner decision 2026-12-02, on purpose): the events ObservationLog.cs writes itself, the names it only reads (the judged events of the
+# observation log and the markers of the two telemetry logs the Caller's cleanup reads), and the keys of the LOG_CLEANUP line / of the Legacy log line it parses.
+LOG_RETENTION_WRITTEN = {"RUN_END", "LOG_CLEANUP"}
+LOG_RETENTION_READ = {"APP_EXITED", "APP_EXIT_AFTER_READY", "APP_EXIT_BEFORE_READY", "APP_KILLED", "APP_LAUNCH_ABORTED", "APP_LAUNCH_CONFIG_ABSENT", "APP_LAUNCH_CONFIG_INVALID",
+                      "APP_PROCESS_RESIDUAL", "APP_READY_IGNORED", "APP_SHUTDOWN_END", "APP_STDERR", "APP_STREAMS", "BRIDGE_CTOR_BEGIN", "CALLER_CTOR_BEGIN", "INITDEF_EXITED",
+                      "NOTICE_SHOW_CALL", "SR_E_STALLED", "SUBSCRIBE_DONE", "TEL_INIT", "TEL_LOG_CAP_REACHED", "TEL_RUN_END"}
+LOG_RETENTION_KEYS = {"deleted=", "kept=", "live=", "I="}
 THREAD_SNAPSHOT = {"HandshakeControlPlane.cs": 1, "AppProcessManager.cs": 1, "BveWindowMessageObserver.cs": 1, "HandshakeSession.cs": 2, "LegacyJumpControlPlane.cs": 1}
 
 # KF-FIX (Owner 2026-11-15, O-3): the fixed SHA-256 pins of the INSTALLED DLLs (PROTECTED_DLLS: TelemetryB C2111C91, TelemetryA E40D271C, FirstChanceDiagnostic 04378DDC) and
@@ -330,9 +337,11 @@ class UiContractStatic(unittest.TestCase):
     def test_guard_no_new_event_name_or_key_in_observation_log(self):
         raw = _strip_comments(_read(_src("ObservationLog.cs")))
         events = set(re.findall(r'"([A-Z][A-Z0-9_]{3,})', raw))
-        self.assertEqual({"LOG_CAP_REACHED"}, {e for e in events if "_" in e and e != "TSScoringPlugin"}, "event-like literals: " + repr(sorted(events)))
+        # Log folder + retention (Owner decision 2026-12-02, on purpose): ObservationLog.cs WRITES two new events (RUN_END, the clean-end mark, and LOG_CLEANUP, the Caller's
+        # cleanup count) and READS the names it judges / the names of the two telemetry logs it cleans (LOG_RETENTION_READ). The rest of the vocabulary is unchanged.
+        self.assertEqual({"LOG_CAP_REACHED"} | LOG_RETENTION_WRITTEN | LOG_RETENTION_READ, {e for e in events if "_" in e and e != "TSScoringPlugin"}, "event-like literals: " + repr(sorted(events)))
         keys = set(re.findall(r'"\s?([A-Za-z]+=)"', raw))
-        self.assertTrue(keys <= {"droppedBefore=", "limitBytes=", "initializedBy=", "ver=", "P=", "S=", "T=", "q=", "th="}, "keys: " + repr(sorted(keys)))
+        self.assertTrue(keys <= {"droppedBefore=", "limitBytes=", "initializedBy=", "ver=", "P=", "S=", "T=", "q=", "th="} | LOG_RETENTION_KEYS, "keys: " + repr(sorted(keys)))
 
     def test_guard_log_failure_never_throws(self):
         raw = _strip_comments(_read(_src("ObservationLog.cs")))

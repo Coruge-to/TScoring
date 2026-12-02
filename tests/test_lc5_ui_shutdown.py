@@ -29,6 +29,7 @@ HAS_QT = importlib.util.find_spec("PyQt6") is not None
 
 import lc_legacy_feed as F  # noqa: E402
 import pid_s3_undo  # noqa: E402  (PID-S3, on purpose: the observation log notice names the per-PID file)
+import log_retention_undo  # noqa: E402  (log folder + retention, on purpose: Owner decision 2026-12-02)
 import test_lc4b_python_jump_state as L4B  # noqa: E402  (its Managed rig base only)
 
 WM_CLOSE = 0x0010
@@ -508,10 +509,16 @@ class S_CSharp(unittest.TestCase):
         return block(read(self.EXT), "public override void Dispose()", "private void OnHeartbeat")
 
     def test_C1_TEL_FINAL_is_written_once_in_the_source_and_last_in_the_dispose(self):
-        self.assertEqual(read(self.EXT).count('"TEL_FINAL"'), 1)
+        # Log folder + retention (Owner decision 2026-12-02, on purpose): the file log judges TEL_FINAL (one more "TEL_FINAL" literal, a comparison, not a write) and the
+        # extension's Dispose ends with diag.RunEnd() (the clean-end mark) DIRECTLY after TEL_FINAL. TEL_FINAL is still written once and is the last EVENT of the Dispose.
+        self.assertEqual(read(self.EXT).count('diag.Event("TEL_FINAL"'), 1)
+        self.assertEqual(read(self.EXT).count('"TEL_FINAL"'), 2)
+        self.assertEqual(read(self.EXT).count('name == "TEL_FINAL"'), 1)
         body = self.dispose()
-        in_order(self, body, ["heartbeat.Stop()", "ScenarioOpened -= OnScenarioOpened", "jump.Dispose()", "session.OnDispose()", '"TEL_FINAL"'])
-        self.assertEqual(body.rstrip().rstrip("}").rstrip().splitlines()[-1].strip().startswith("diag.Event(\"TEL_FINAL\""), True, "TEL_FINAL is not the last statement")
+        in_order(self, body, ["heartbeat.Stop()", "ScenarioOpened -= OnScenarioOpened", "jump.Dispose()", "session.OnDispose()", '"TEL_FINAL"', "diag.RunEnd();"])
+        last = body.rstrip().rstrip("}").rstrip().splitlines()
+        self.assertEqual(last[-2].strip().startswith("diag.Event(\"TEL_FINAL\""), True, "TEL_FINAL is not the last event")
+        self.assertEqual(last[-1].strip().startswith("diag.RunEnd();"), True, "the clean-end mark is not the last statement")
 
     def test_C2_the_session_dispose_has_a_second_call_guard_so_TEL_DISPOSE_is_written_once(self):
         body = block(read(self.SES), "internal void OnDispose()", "private void EndEpoch")
@@ -573,7 +580,8 @@ class S_CSharp(unittest.TestCase):
             # nothing of Dispose / shutdown / withdraw differs: after those two are neutralised back the text must be identical to LC-4b.
             undo_early = lambda text: re.sub(r"[ ]*LogAppStepLocked\(appController\.ObserveOpened\(scenarioGenerationSeen\)\);[^\n]*\n", "", text).replace("(step.Early ? AppRequestReasons.ScenarioOpened : AppRequestReasons.FirstDrivingOn)", "AppRequestReasons.FirstDrivingOn")
             back = lambda text: undo_early(pid_s3_undo.undo_caller_notice(text.replace("\r\n", "\n"))).replace('ProductDisplayName = "TScoring";', 'ProductDisplayName = "TS Scoring";').replace('"TScoringにはBveEXが必要です。', '"TS ScoringにはBveEXが必要です。')
-            self.assertEqual(back(read(self.CALLER)), base_hs, "HandshakeSession.cs may differ from LC-4b in the two TScoring display strings and the C-early lines only")
+            # Log folder + retention (on purpose, Owner decision 2026-12-02): ONE call line after MONITOR_LOOP_BEGIN (the cleanup of the clean logs of finished runs) is undone exactly.
+            self.assertEqual(back(log_retention_undo.undo_caller_session(read(self.CALLER))), base_hs, "HandshakeSession.cs may differ from LC-4b in the two TScoring display strings, the C-early lines and the log-cleanup call only")
             self.assertIn('ProductDisplayName = "TScoring";', read(self.CALLER))
             self.assertIn("appController.ObserveOpened(scenarioGenerationSeen)", read(self.CALLER))
         # Phase PP-11 / PP-13 (an intended change, on purpose; Owner 2026-11-13): the Legacy Bridge gained the Pause pulse (a timer that posts to the host UI thread and calls tracker.OnPulse; its Dispose stops the timer); it

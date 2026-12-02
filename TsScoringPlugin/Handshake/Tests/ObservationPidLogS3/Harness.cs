@@ -32,7 +32,8 @@ internal static class Harness
         string folder = args[0];
         // the PRODUCTION path (no test folder): pure, creates nothing
         string production = ObservationLog.DefaultPathFor(31337);
-        Check("LOG-R1 the production path is <profile>\\Downloads\\TSScoring-Phase-C1-Observation-P<pid>.log", production != null && production.EndsWith("\\Downloads\\TSScoring-Phase-C1-Observation-P31337.log", StringComparison.Ordinal));
+        // Owner 2026-12-02 (on purpose): the per-PID files moved from the Downloads root into Downloads\TScoring-Logs
+        Check("LOG-R1 the production path is <profile>\\Downloads\\TScoring-Logs\\TSScoring-Phase-C1-Observation-P<pid>.log", production != null && production.EndsWith("\\Downloads\\TScoring-Logs\\TSScoring-Phase-C1-Observation-P31337.log", StringComparison.Ordinal));
         Directory.CreateDirectory(folder);
         ObservationLog.TestFolder = folder;
         const int current = 41001;   // the Current-side PID of a Current -> Legacy switch

@@ -41,14 +41,14 @@ REQUIRED_KEYS = ("stage", "ownerContract", "files", "reason", "newSha", "tests",
 PINNED = {
     "Bridge/Legacy/TSScoringPlugin.AtsExLegacy.Bridge.Prototype.csproj": "6144755CA04E73BA78DB7DA711E58A89298988AB1C3AAA3928DCB0E71E3713AD",
     "Bridge/Legacy/src/AssemblyInfo.cs": "9DB7851B675A015624311E5181E54B5B81F454F68388AEC697FF1629DFC1FCB7",
-    "Bridge/Legacy/src/TsScoringLegacyBridge.cs": "5BF912573EA5939B06A8481BE0E73B4B8D9CE5D70DDB7A847B2212FD8923C5D7",
+    "Bridge/Legacy/src/TsScoringLegacyBridge.cs": "8713ECEE0D596D5AB625B6D33616DD612D06DFFC65F6B3609BE44E541611B6BD",
     "Bridge/TSScoringPlugin.BveEx.Bridge.Prototype.csproj": "85A97D6A0FBBB12EF99A5ECD359CA1CE65A9C8A6A5660991F9354B51A1B6816D",
     "Bridge/src/AssemblyInfo.cs": "C12250D0A9EB3CF044AB254F9A51576F34D2DDD9DAAA6EB13D4351AC91B63104",
     "Bridge/src/HandshakeControlPlane.cs": "0CB47394BC0A97CF8FA960BA7450DA5D2E2198EF499D2AD76102C3D953F196DE",
     "Bridge/src/ScenarioObserver.cs": "A0232B030E03B802180AF82FB7187F6B93A597B247D8C22E2D8E8B80B5168C00",
     "Bridge/src/ScenarioReadyPublisher.cs": "2E0C70038FC7E6A7C58927EBB13A6C02324A263121982CBD8CAE5BF93617C885",
     "Bridge/src/ScenarioReadyTracker.cs": "9C357AED54D4229E53597A16BC0944749D421A1AF8119DD90E1E33A59CCD59D1",
-    "Bridge/src/TsScoringBridgePrototype.cs": "C24B511FBE64ED8C741B730AE144ED421EA48ED5F2C3549D0B83BB5C54C8F3CC",
+    "Bridge/src/TsScoringBridgePrototype.cs": "AFB77F050224A1FDA18391B94140343F1D9A0DD7996EF7D8676E526A53882A78",
     "Caller/TSScoringPlugin.Caller.InputDevice.csproj": "CEBE7CF0FD70F07CC9234DE40E8E2FFB1416C8B01A1A0E4199158A71634A393E",
     "Caller/src/AppController.cs": "71E6CFDD2D84201F01134A4C0294B2B244E0369EE45A5873DC41ADFBDD0669DB",
     "Caller/src/AppDirectoryPublisher.cs": "CB2DD29E86AFD4E55B938E56C95BB3DBE390E73D41DF35E324519D61987730D2",
@@ -58,14 +58,14 @@ PINNED = {
     "Caller/src/BveWindowMessageObserver.cs": "6E4FD08FE9F19E51FA50BB17EF25A188AC9E1A6A5ABD8331559256C340E5AAB3",
     "Caller/src/DrivingActivityState.cs": "B643C3FC6EB77CFFB2EF1DA29F4C90D6FC6C419B9EBFD564FAA9A46CC2B85639",
     "Caller/src/F11CloseProtocol.cs": "FE5BA894B5AB83CC9341B9BCD4B747FCEEEEFE74193E3A7E30103C8993A41924",
-    "Caller/src/HandshakeSession.cs": "43C68DC670F837295A43F8D1AFC123E2E7E96A3F09B3167A9FEBF2DFADC85C1C",
+    "Caller/src/HandshakeSession.cs": "2AA410B79B59AEF9DB279D6FEC4487917562F71D8C3872C2A327A72F9BA1CEAA",
     "Caller/src/InitialDefaultsLauncher.cs": "5EC41F87E4DF8E8E3BADE67E3FF6EB740E50D8B412BBF33DA9D70D23BAB27EF6",
     "Caller/src/InitialDefaultsWindow.cs": "3B6167A8002C26E07FC3D3F87690070EB1E5FC266796A6F3F24775DBCE87F6C4",
     "Caller/src/LauncherConfig.cs": "B8F560879550E0A371F8804A5AD6DA001763C735974FE5F4803BF5ED59F52D05",
-    "Caller/src/TsScoringCallerInputDevice.cs": "2E5F87E763358D4A2826545E7A3BF82E9D891107788533647270DA4CD657E666",
+    "Caller/src/TsScoringCallerInputDevice.cs": "C9CCBD2EA67292777795488CB83F43B1C95CBC035E86BAEFC2C946E59100BE0D",
     "Shared/AppProtocol.cs": "364E0EB8712C4E110B25C1218EF646DF892E425990A6CC4E973AB49153BAB6EA",
     "Shared/HandshakeProtocol.cs": "D0A31B0BBCC66374DD5D2CF2D345BEFBB8535FE6AC06157E934E076BD05435A3",
-    "Shared/ObservationLog.cs": "0646C87DF749248FE354BECBF938290564B4E378BA68FA3D92CA2113E7329773",
+    "Shared/ObservationLog.cs": "B5E6D02DC465A52DEB999E1BD864EBB7D7DB7A58657FB2B1804C31D373C1CA48",
 }
 
 # The update ledger: ONE entry per intended change of the pinned sources, oldest first, appended at the end. See the module docstring for the contract.
@@ -103,6 +103,19 @@ PIN_UPDATES = [
         "tests": ["Handshake/Tests/Test-AppControllerE1.ps1 (A23-A29, S02, S04, S12b, S13b, S19)", "Handshake/Tests/Test-AppProcessE3.ps1 (R01b-R01e)", "Handshake/Tests/Test-HudLinkE4.ps1 (H04)", "tests/test_lc5_ui_shutdown.py (C7)"],
         "liveRequired": True,
         "commit": "this commit (C-early)",
+    },
+    {
+        "stage": "Log folder + retention (Downloads\\TScoring-Logs, only abnormal runs keep their logs)",
+        "ownerContract": "Owner 2026-12-02: (1) every product diagnostic log goes to <user profile>\\Downloads\\TScoring-Logs (created when missing) instead of the Downloads root; (2) only the logs of abnormal runs are kept: "
+                         "each run writes a clean-end mark only when nothing abnormal happened, and at the next start the first component deletes the CLEAN logs of processes that are no longer alive "
+                         "(Process.GetProcessById + start time); never the log of a live process, a log without the mark, or a non-TScoring file",
+        "files": ["Bridge/Legacy/src/TsScoringLegacyBridge.cs", "Bridge/src/TsScoringBridgePrototype.cs", "Caller/src/HandshakeSession.cs", "Caller/src/TsScoringCallerInputDevice.cs", "Shared/ObservationLog.cs"],
+        "reason": "ObservationLog.cs: the folder, the line judgement (AbnormalReason), RUN_END result=clean / abnormal, and (Caller build only) CleanUpFinishedRuns; HandshakeSession.cs: ONE call of the cleanup after "
+                  "MONITOR_LOOP_BEGIN on the monitor thread; TsScoringCallerInputDevice.cs and both Bridges: ONE WriteRunEnd call at the end of Dispose",
+        "newSha": {"Bridge/Legacy/src/TsScoringLegacyBridge.cs": "8713ECEE0D596D5AB625B6D33616DD612D06DFFC65F6B3609BE44E541611B6BD", "Bridge/src/TsScoringBridgePrototype.cs": "AFB77F050224A1FDA18391B94140343F1D9A0DD7996EF7D8676E526A53882A78", "Caller/src/HandshakeSession.cs": "2AA410B79B59AEF9DB279D6FEC4487917562F71D8C3872C2A327A72F9BA1CEAA", "Caller/src/TsScoringCallerInputDevice.cs": "C9CCBD2EA67292777795488CB83F43B1C95CBC035E86BAEFC2C946E59100BE0D", "Shared/ObservationLog.cs": "B5E6D02DC465A52DEB999E1BD864EBB7D7DB7A58657FB2B1804C31D373C1CA48"},
+        "tests": ["Handshake/Tests/Test-LogRetention.ps1", "Handshake/Tests/Test-ObservationPidLogS3.ps1 (LOG-R1)", "tests/test_log_folder_retention.py", "tests/test_lc5_ui_shutdown.py (C1, C7)", "tests/test_lc2_current_legacy_equivalence.py (E08C)", "tests/test_observation_ui_contract_static.py"],
+        "liveRequired": True,
+        "commit": "this commit (log folder + retention)",
     },]
 
 

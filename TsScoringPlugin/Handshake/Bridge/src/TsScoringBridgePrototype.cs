@@ -219,6 +219,7 @@ namespace TSScoringPlugin.Handshake
             try { HandshakeControlPlane c = control; if (c != null) { c.Shutdown("bridge-dispose"); } } catch { }
             try { HandshakeControlPlane c = control; if (c != null) { c.WithdrawAvailability(); } } catch { }
             Obs("AB", "BRIDGE_DISPOSE_END", string.Empty);
+            ObservationLog.WriteRunEnd("inst=" + instNo);   // Owner 2026-12-02: the clean-end mark (only when nothing abnormal was logged by this Bridge)
         }
 
         // ------------------------------------------------------------------------------------------------------------------

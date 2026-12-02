@@ -172,7 +172,7 @@ function Run-Static {
             'TsScoringPlugin\Handshake\Telemetry\Shared\DataPlaneProtocol.cs'         = '0F6DE268B785462BD2E32F7161F1BDA69FBFEC4515752A834FBE4DFD242AE13B'
             'TsScoringPlugin\Handshake\Telemetry\Shared\TelemetryDirectoryReader.cs'  = '9D6C47493457FD840E8CA5186C8E16181F0B5CF85C10721087C9098DD6644680'
             'TsScoringPlugin\Handshake\Telemetry\Shared\GenericHandleTextContract.cs' = '00B35CFCB21DC6648E4D7D65E8EC14721B76C6896B3A690CA6200AE959841264'
-            'TsScoringPlugin\TsScoringPlugin\CurrentDataPlane.cs'                     = '69E4C447357B9988363F14F87ED36A0BCC24934077821F8BD9BFD2DED81EDAEF'
+            'TsScoringPlugin\TsScoringPlugin\CurrentDataPlane.cs'                     = 'B857E8643DA80F7916D314AD7FE1977AE4122AF943810618D10F8370B59BAA89'      # LOG RETENTION (on purpose; Owner 2026-12-02): the Current telemetry log moved to Downloads\TScoring-Logs and got its clean-end mark; was 69E4C447
             'TsScoringPlugin\TsScoringPlugin\CurrentJumpEndpoint.cs'                  = 'E0D5992E5B4D3EE088BCCC5B06F9A48465A59401899EC72018E1A042FCD6F68D'      # Phase ST-3b (a current source pin, moved on purpose; the PID-D6 revision was 3837A409AFB136F10322DD78B8D89C4831B871AEB87824D0709594916F6FCB6D)
         }
         $bad = @()

@@ -37,6 +37,7 @@ HAS_QT = importlib.util.find_spec("PyQt6") is not None
 
 import lc_legacy_feed as F  # noqa: E402
 import pid_s3_undo  # noqa: E402  (PID-S3, on purpose: ObservationLog.cs names one file per BVE process)
+import log_retention_undo  # noqa: E402  (log folder + retention, on purpose: Owner decision 2026-12-02)
 
 SHAPES = ("current", "legacy")
 BASE_HEAD = "15e2d9d1751f1bd26f9c68bec485809c05c43090"
@@ -422,7 +423,8 @@ class E_Boundary(unittest.TestCase):
         base_obs = subprocess.run(["git", "show", base + ":" + obs], cwd=ROOT, capture_output=True).stdout.decode("utf-8", "replace").replace("\r\n", "\n")
         with open(os.path.join(ROOT, obs), "rb") as fh:
             now_obs = fh.read().decode("utf-8", "replace").replace("\r\n", "\n")
-        self.assertEqual(pid_s3_undo.undo_observation_log(now_obs).replace("# TScoring Phase C1 observation log", "# TS Scoring Phase C1 observation log"), base_obs, "ObservationLog.cs may differ from the base in the TScoring log header only")
+        # Log folder + retention (Owner decision 2026-12-02, on purpose): the retention edits are undone first (tests/log_retention_undo.py, exact), then PID-S3 and the header.
+        self.assertEqual(pid_s3_undo.undo_observation_log(log_retention_undo.undo_observation_log(now_obs)).replace("# TScoring Phase C1 observation log", "# TS Scoring Phase C1 observation log"), base_obs, "ObservationLog.cs may differ from the base in the TScoring log header only")
 
 
 if __name__ == "__main__":

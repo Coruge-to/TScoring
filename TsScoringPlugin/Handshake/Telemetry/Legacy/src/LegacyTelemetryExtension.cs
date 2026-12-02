@@ -330,6 +330,7 @@ namespace TSScoringPlugin.Telemetry
 
             try { session.OnDispose(); } catch { }
             diag.Event("TEL_FINAL", "udpSent=" + sink.Sent + " udpFailed=" + sink.Failed + " mode=" + sink.ModeText);
+            diag.RunEnd();      // Owner 2026-12-02: the clean-end mark of this process's log (only when nothing abnormal was logged)
         }
 
         private void OnHeartbeat(object sender, ElapsedEventArgs e)
@@ -1209,15 +1210,24 @@ namespace TSScoringPlugin.Telemetry
     /// never touches the file of another process); the file is capped. It is dedicated because the shared observation log belongs to the Handshake control plane and
     /// needs its mutex and its named objects, which this DLL deliberately does not link. Line: HH:mm:ss.fff P=pid I=instance EVENT key=value ... Only numbers, ids and
     /// fixed words are written: no path, no scenario / route / vehicle text. Nothing in here can throw into BVE.
+    /// Owner decision 2026-12-02 (log folder + retention): the folder is &lt;user profile&gt;\Downloads\TScoring-Logs (created when missing). Every line is judged
+    /// (AbnormalReason, per file); at the extension's normal end RunEnd writes TEL_RUN_END result=clean only when no line of this process was abnormal (else
+    /// TEL_RUN_END result=abnormal first=&lt;reason&gt;). A crashed or hung run never gets the mark, so its file is kept; the Caller deletes the clean files of
+    /// finished BVE processes at the next start (ObservationLog.CleanUpFinishedRuns).
     /// </summary>
     internal sealed class FileTelemetryDiag : ITelemetryDiag
     {
         internal const string FileNamePrefix = "TSScoring-LegacyTelemetry-";
+        internal const string LogFolderName = "TScoring-Logs";
+        internal const string RunEndName = "TEL_RUN_END";
+        internal const string RunEndClean = "result=clean";
         private const long MaxBytes = 1024 * 1024;
 
         private static readonly object sync = new object();
         private static readonly HashSet<string> started = new HashSet<string>(StringComparer.OrdinalIgnoreCase);   // files this process already began (truncated)
         private static readonly HashSet<string> capped = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> firstAbnormal = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // file -> the first abnormal line
+        private static readonly HashSet<string> adopted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);   // files whose router adopted an endpoint
         private static int instances;
         private static string defaultPathCache;
         private static int processIdCache;
@@ -1314,7 +1324,7 @@ namespace TSScoringPlugin.Telemetry
                     stamp = "0";
                 }
 
-                defaultPathCache = System.IO.Path.Combine(System.IO.Path.Combine(profile, "Downloads"), NameFor(CurrentProcessId(), stamp));
+                defaultPathCache = System.IO.Path.Combine(System.IO.Path.Combine(System.IO.Path.Combine(profile, "Downloads"), LogFolderName), NameFor(CurrentProcessId(), stamp));
                 return defaultPathCache;
             }
             catch
@@ -1335,6 +1345,15 @@ namespace TSScoringPlugin.Telemetry
 
                 lock (sync)
                 {
+                    if (name != RunEndName && !firstAbnormal.ContainsKey(path))
+                    {
+                        string reason = AbnormalReason(path, name, detail);
+                        if (reason != null)
+                        {
+                            firstAbnormal[path] = reason;
+                        }
+                    }
+
                     if (capped.Contains(path))
                     {
                         return;
@@ -1342,11 +1361,17 @@ namespace TSScoringPlugin.Telemetry
 
                     if (started.Add(path))
                     {
+                        try { System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)); } catch { }      // Owner 2026-12-02: the log folder is created when it is missing
                         System.IO.File.WriteAllText(path, string.Empty);
                     }
                     else if (new System.IO.FileInfo(path).Length > MaxBytes)
                     {
                         capped.Add(path);
+                        if (!firstAbnormal.ContainsKey(path))
+                        {
+                            firstAbnormal[path] = "log-capped";
+                        }
+
                         System.IO.File.AppendAllText(path, DateTime.Now.ToString("HH:mm:ss.fff") + " TEL_LOG_CAP_REACHED\r\n");
                         return;
                     }
@@ -1364,6 +1389,105 @@ namespace TSScoringPlugin.Telemetry
             catch
             {
                 // a diagnostic log never takes BVE down
+            }
+        }
+
+        /// <summary>The extension's normal end: TEL_RUN_END result=clean when no line of this file was abnormal, else result=abnormal first=&lt;reason&gt;. Never throws.</summary>
+        internal void RunEnd()
+        {
+            try
+            {
+                string path = pathOverride ?? DefaultPath();
+                if (path == null)
+                {
+                    return;
+                }
+
+                string first;
+                lock (sync)
+                {
+                    if (!firstAbnormal.TryGetValue(path, out first))
+                    {
+                        first = null;
+                    }
+                }
+
+                Event(RunEndName, first == null ? RunEndClean : "result=abnormal first=" + first);
+            }
+            catch
+            {
+            }
+        }
+
+        // abnormal by name, in addition to every name that holds FAIL, ERROR, EXCEPTION, TIMEOUT, REJECT, REFUSED or CAP_REACHED
+        private static readonly string[] AbnormalNames = { "TEL_DISCONTINUITY", "TEL_DISCONTINUITY_LIMIT", "TEL_IDENTITY_UNAVAILABLE" };
+        private static readonly string[] AbnormalNameWords = { "FAIL", "ERROR", "EXCEPTION", "TIMEOUT", "REJECT", "REFUSED", "CAP_REACHED" };
+
+        /// <summary>
+        /// Why one line of this log is abnormal (null = it is not). The criteria: the name is one of AbnormalNames or holds one of AbnormalNameWords; TEL_FINAL with
+        /// udpFailed other than 0; TEL_DP / TEL_JUMP (the routing core's and the jump plane's own lines) as judged by CurrentTelemetryLogFile.AbnormalReason (an event
+        /// name with fail / error / exception / timeout / reject / refused / abort / too-large / unavailable / breaker / rollback / capped / dropped, a summary with
+        /// sendfail or toolarge other than 0, a jump-endpoint-summary with rejected other than 0, endpoint-changed, or disconnected after an endpoint was adopted).
+        /// Called under the lock. Never throws.
+        /// </summary>
+        private static string AbnormalReason(string path, string name, string detail)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(name))
+                {
+                    return null;
+                }
+
+                if (Array.IndexOf(AbnormalNames, name) >= 0)
+                {
+                    return name;
+                }
+
+                for (int i = 0; i < AbnormalNameWords.Length; i++)
+                {
+                    if (name.IndexOf(AbnormalNameWords[i], StringComparison.Ordinal) >= 0)
+                    {
+                        return name;
+                    }
+                }
+
+                if (name == "TEL_FINAL")
+                {
+                    string d = " " + (detail ?? string.Empty);
+                    int at = d.IndexOf(" udpFailed=", StringComparison.Ordinal);
+                    if (at >= 0)
+                    {
+                        int start = at + " udpFailed=".Length;
+                        int end = d.IndexOf(' ', start);
+                        string value = end < 0 ? d.Substring(start) : d.Substring(start, end - start);
+                        if (value.Trim('0').Length > 0)
+                        {
+                            return "TEL_FINAL:udpFailed";
+                        }
+                    }
+
+                    return null;
+                }
+
+                if ((name == "TEL_DP" || name == "TEL_JUMP") && !string.IsNullOrEmpty(detail))
+                {
+                    bool wasAdopted = adopted.Contains(path);
+                    bool nowAdopted = wasAdopted;
+                    string reason = TSScoringPlugin.DataPlane.CurrentTelemetryLogFile.AbnormalReason(detail, ref nowAdopted);
+                    if (nowAdopted && !wasAdopted)
+                    {
+                        adopted.Add(path);
+                    }
+
+                    return reason == null ? null : name + ":" + reason;
+                }
+
+                return null;
+            }
+            catch
+            {
+                return "judge-error";
             }
         }
     }

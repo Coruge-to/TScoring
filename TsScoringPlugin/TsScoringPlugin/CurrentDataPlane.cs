@@ -221,15 +221,25 @@ namespace TSScoringPlugin.DataPlane
         }
     }
 
-    /// <summary>Appends bounded diagnostic lines to one file per BVE process (never truncates another process' file). Never throws.</summary>
+    /// <summary>
+    /// Appends bounded diagnostic lines to one file per BVE process (never truncates another process' file). Never throws.
+    /// Owner decision 2026-12-02 (log folder + retention): the file lives in &lt;user profile&gt;\Downloads\TScoring-Logs (created when missing). Every line is judged
+    /// (AbnormalReason); at the plugin's normal end WriteRunEnd appends "event=run-end result=clean" only when no line of this instance was abnormal and the line
+    /// cap was not reached (else "event=run-end result=abnormal first=&lt;reason&gt;"). A crashed or hung run never gets the mark, so its file is kept. The Caller
+    /// deletes the clean files of finished BVE processes at the next start (ObservationLog.CleanUpFinishedRuns).
+    /// </summary>
     internal sealed class CurrentTelemetryLogFile
     {
         internal const int MaxLines = 400;
+        internal const string LogFolderName = "TScoring-Logs";
+        internal const string RunEndClean = "event=run-end result=clean";
         private readonly object gate = new object();
         private readonly string path;
         private readonly int pid;
         private int lines;
         private bool started;
+        private bool adopted;
+        private string firstAbnormal;
 
         internal CurrentTelemetryLogFile(int bveProcessId, string directory)
         {
@@ -243,7 +253,7 @@ namespace TSScoringPlugin.DataPlane
             try
             {
                 string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-                if (!string.IsNullOrEmpty(profile)) directory = Path.Combine(profile, "Downloads");
+                if (!string.IsNullOrEmpty(profile)) directory = Path.Combine(Path.Combine(profile, "Downloads"), LogFolderName);
             }
             catch
             {
@@ -253,6 +263,9 @@ namespace TSScoringPlugin.DataPlane
 
         internal string FilePath { get { return path; } }
 
+        /// <summary>The first abnormal line of this instance (null = none so far).</summary>
+        internal string FirstAbnormal { get { lock (gate) { return firstAbnormal; } } }
+
         internal void Write(string text)
         {
             if (path == null) return;
@@ -260,23 +273,104 @@ namespace TSScoringPlugin.DataPlane
             {
                 lock (gate)
                 {
-                    if (lines >= MaxLines) return;
-                    string line = DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'") + " [CTEL] bve=" + pid + " " + text + "\r\n";
-                    if (!started)
+                    if (firstAbnormal == null) firstAbnormal = AbnormalReason(text, ref adopted);
+                    if (lines >= MaxLines)
                     {
-                        started = true;
-                        File.WriteAllText(path, line, new UTF8Encoding(false));
+                        if (firstAbnormal == null) firstAbnormal = "log-capped";   // the rest of the run can not be judged from the file
+                        return;
                     }
-                    else
-                    {
-                        File.AppendAllText(path, line, new UTF8Encoding(false));
-                    }
+                    AppendLocked(text);
                     lines++;
                 }
             }
             catch
             {
             }
+        }
+
+        /// <summary>The plugin's normal end: the clean-end mark (outside the line cap), or the reason why this run is kept. Never throws.</summary>
+        internal void WriteRunEnd()
+        {
+            if (path == null) return;
+            try
+            {
+                lock (gate)
+                {
+                    AppendLocked(firstAbnormal == null ? RunEndClean : "event=run-end result=abnormal first=" + firstAbnormal);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private void AppendLocked(string text)
+        {
+            string line = DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'") + " [CTEL] bve=" + pid + " " + text + "\r\n";
+            if (!started)
+            {
+                started = true;
+                try { Directory.CreateDirectory(Path.GetDirectoryName(path)); } catch { }
+                File.WriteAllText(path, line, new UTF8Encoding(false));
+            }
+            else
+            {
+                File.AppendAllText(path, line, new UTF8Encoding(false));
+            }
+        }
+
+        // abnormal words of an event name (send-failed, sender-init-failed, current-jump-refused, jump-command-reject, current-jump-aborted, payload-too-large, ...)
+        private static readonly string[] AbnormalWords = { "fail", "error", "exception", "timeout", "reject", "refused", "abort", "too-large", "unavailable", "breaker", "rollback", "capped", "dropped" };
+
+        /// <summary>
+        /// Why one router / sender line ("event=NAME key=value ...") is abnormal (null = it is not); shared with the other telemetry sender's log. The criteria: the
+        /// event name holds one of AbnormalWords; summary with sendfail or toolarge other than 0; jump-endpoint-summary with rejected other than 0; endpoint-changed;
+        /// disconnected after an endpoint had been adopted (the first disconnects before the application is ready are normal). Never throws.
+        /// </summary>
+        internal static string AbnormalReason(string text, ref bool adoptedBefore)
+        {
+            try
+            {
+                string name = ValueOf(" " + text, "event");
+                if (name == null) return null;
+                for (int i = 0; i < AbnormalWords.Length; i++)
+                {
+                    if (name.IndexOf(AbnormalWords[i], StringComparison.Ordinal) >= 0) return name;
+                }
+                string d = " " + text;
+                if (name == "summary" && (IsNonZero(ValueOf(d, "sendfail")) || IsNonZero(ValueOf(d, "toolarge")))) return "summary";
+                if (name == "jump-endpoint-summary" && IsNonZero(ValueOf(d, "rejected"))) return name;
+                if (name == "endpoint-changed") return name;
+                if (name == "endpoint-adopted") adoptedBefore = true;
+                if (name == "disconnected" && adoptedBefore) return "disconnected-after-adopted";
+                return null;
+            }
+            catch
+            {
+                return "judge-error";
+            }
+        }
+
+        private static string ValueOf(string line, string key)
+        {
+            string token = " " + key + "=";
+            int at = line.IndexOf(token, StringComparison.Ordinal);
+            if (at < 0) return null;
+            int start = at + token.Length;
+            int end = line.IndexOf(' ', start);
+            return end < 0 ? line.Substring(start) : line.Substring(start, end - start);
+        }
+
+        private static bool IsNonZero(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return false;
+            bool nonZero = false;
+            foreach (char c in value)
+            {
+                if (c < '0' || c > '9') return false;
+                if (c != '0') nonZero = true;
+            }
+            return nonZero;
         }
     }
 

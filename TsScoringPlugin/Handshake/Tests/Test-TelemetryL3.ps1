@@ -347,7 +347,7 @@ $dpath = Join-Path $testDir 'diag.log'
 $D = $fixAsm.GetType('TsScoringLegacyTelemetryTests.DiagInfo')
 # Phase PID-D4 Slice 1 (J4), re-pinned on purpose: the log is one file per BVE process, TSScoring-LegacyTelemetry-P<pid>-T<start>.log; the fixed name TSScoring-L3-Telemetry.log is gone
 $defaultLog = [string]$D.GetProperty('DefaultPathText').GetValue($null)
-Check 'G22 the dedicated log is TSScoring-LegacyTelemetry-P<pid>-T<start>.log of THIS process in the Downloads folder of the user profile (PID-D4: no fixed name)' (($D.GetProperty('FileNamePrefix').GetValue($null) -eq 'TSScoring-LegacyTelemetry-') -and $defaultLog.StartsWith((Join-Path (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads') ('TSScoring-LegacyTelemetry-P' + $PID + '-T'))) -and ($defaultLog -match '-T([0-9]{14}|0)\.log$') -and ($defaultLog -notmatch 'L3-Telemetry'))
+Check 'G22 the dedicated log is TSScoring-LegacyTelemetry-P<pid>-T<start>.log of THIS process in the Downloads\TScoring-Logs folder of the user profile (PID-D4: no fixed name; folder: Owner 2026-12-02, on purpose)' (($D.GetProperty('FileNamePrefix').GetValue($null) -eq 'TSScoring-LegacyTelemetry-') -and $defaultLog.StartsWith((Join-Path (Join-Path (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads') 'TScoring-Logs') ('TSScoring-LegacyTelemetry-P' + $PID + '-T'))) -and ($defaultLog -match '-T([0-9]{14}|0)\.log$') -and ($defaultLog -notmatch 'L3-Telemetry'))
 [IO.File]::WriteAllText($dpath, "OLD RUN`r`n")
 $h = NewH; $h.UseFileDiag($dpath); $h.Api.FreshWrapperEachCall = $true; $h.Run(1000, 16); $h.Opened($true); $h.Created(); $h.Run(10, 16); $h.Dispose()
 $dl = @([IO.File]::ReadAllLines($dpath))

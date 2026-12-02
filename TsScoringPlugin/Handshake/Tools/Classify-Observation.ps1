@@ -1,11 +1,12 @@
 # PHASE C1 - offline classifier for the observation log. Read-only: it only READS the log file it is given and prints text.
-# Logs (Phase PID-S3): ONE FILE PER BVE PROCESS, <user profile>\Downloads\TSScoring-Phase-C1-Observation-P<pid>.log (written by the Caller and the Bridge of that process).
+# Logs (Phase PID-S3): ONE FILE PER BVE PROCESS, <user profile>\Downloads\TScoring-Logs\TSScoring-Phase-C1-Observation-P<pid>.log (written by the Caller and the Bridge of that process;
+# the folder since the Owner decision of 2026-12-02, where the clean logs of finished runs are deleted at the next BVE start).
 # Usage:  powershell -File Tools\Classify-Observation.ps1 [-LogPath <file>] [-BvePid <pid>] [-All] [-LogDir <folder>]
 #   -LogPath   one explicit file (as before)          -BvePid  the file of that BVE process
 #   -All       every per-PID file of the folder, one after the other (none is skipped)
 #   (nothing)  the most recently written per-PID file
 # This script is ASCII-only on purpose.
-param([string]$LogPath = '', [int]$BvePid = 0, [switch]$All, [string]$LogDir = (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads'))
+param([string]$LogPath = '', [int]$BvePid = 0, [switch]$All, [string]$LogDir = (Join-Path (Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads') 'TScoring-Logs'))
 
 if ($LogPath -eq '') {
     if ($BvePid -gt 0) {
