@@ -2865,8 +2865,10 @@ def update_physics_and_scoring(self, current_time, dt):
     self.blink_active = False
     self.target_type = self.base_limit_type
 
-    # Time Fix B3: 走行中(速度が0.0以外。正負を問わない)だけ制限速度の案内を点滅表示する。停止中(0.0)は通常表示
-    if self.bve_speed != 0.0:
+    # Time Fix B3: 前進中(速度が0.0より大きい)だけ制限速度の案内を点滅表示する。停止中(0.0)は通常表示
+    # (Owner 2026-12-02) 後退中(速度が負)は予告しない(赤も青も出さず、今の制限を白で出す): 予告は頭より前方の制限だけを見ているので、後退では
+    # 遠ざかる制限に赤、上がらない制限に青が出ていた。後退の超過の判定(編成の範囲の最低の制限 × 速度の絶対値)は変えない
+    if self.bve_speed > 0.0:
         if active_red:
             self.disp_limit = active_red['val']
             self.limit_color = COLOR_B_EMG

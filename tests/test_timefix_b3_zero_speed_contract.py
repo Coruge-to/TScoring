@@ -10,7 +10,7 @@ WHAT THIS FILE PINS (the Python half; the sender half is TsScoringPlugin/Handsha
   B  the completion of a latched operational stop by its record (guards; the sign and size of the speed on the switch Tick do not matter)
   C  F7 / F8 / P and the fast-forward release: the "is the train moving" test of the key suppression is speed != 0.0 (RED before B3 for the 0.1 band and for the negative sign);
      F7 and P do not look at the speed at all (guards)
-  D  the speed limit guidance blinks while the train is moving (speed != 0.0), not only above +0.1 km/h
+  D  the speed limit guidance blinks while the train is moving forward (speed > 0.0), not only above +0.1 km/h; reversing (speed < 0.0) shows no advance (Owner 2026-12-02)
   E  the Retry / Jump boundary: while an official jump is outstanding the telemetry describes the world the jump is about to replace, so the operational stop state (latch, margins,
      the scored-stop mark) is neither formed nor consumed; it is formed again from the first stop AFTER the landing; nothing stale survives a retry, a scoring start, a scoring
      finish, a session end or a scenario generation
@@ -411,7 +411,27 @@ class C_KeysAndFastForward(Base):
 
 # =====================================================================================================================================================================================
 class D_SpeedLimitGuidance(Base):
-    """The limit guidance (the upcoming restriction blinks) is shown while the train is moving: speed != 0.0, either sign. A standing train shows the plain limit."""
+    """The limit guidance (the upcoming restriction blinks) is shown while the train is moving FORWARD: speed > 0.0. A standing train shows the plain limit, and so does a train
+    moving backward (Owner 2026-12-02: no advance in reverse; the guidance looks only at the limits ahead of the head, so in reverse it showed a red for a limit the train moves away
+    from and a blue for a rise that never comes)."""
+
+    def tail_wait(self, speed):
+        """Head zone 90, lowest over the span 45, the tail clears in 60 m: forward this is a blue 90."""
+        o = self.o
+        o.is_scoring_mode = False
+        o.station_list = [R.station("A", 0.0), R.station("B", 5000.0, terminal=True)]
+        o.bve_location = 1000.0
+        o.bve_speed = speed
+        o.map_tail_limit = 45.0
+        o.map_head_limit = 90.0
+        o.bve_signal_limit = 1000.0
+        o.bve_fwd_sig_limit = 1000.0
+        o.bve_map_limits = []
+        o.bve_clear_dist = 60.0
+        o.bve_train_length = 100.0
+        o.bve_time_ms = T0
+        self.tick(3)
+        return o
 
     def guidance(self, speed):
         o = self.o
@@ -430,15 +450,38 @@ class D_SpeedLimitGuidance(Base):
         self.tick(3)
         return o
 
-    def test_Z_blink_follows_speed_not_zero_for_every_speed_and_both_signs(self):
-        """[RED-B3] before B3 the guidance needed speed > +0.1: 0.0001 / 0.05 / 0.1 and every negative speed showed no warning."""
+    def test_Z_blink_follows_forward_speed_for_every_speed(self):
+        """[RED-B3] before B3 the guidance needed speed > +0.1: 0.0001 / 0.05 / 0.1 showed no warning. Every positive speed blinks; zero and every negative speed (reverse,
+        Owner 2026-12-02) show the plain limit."""
         for speed in STOPPED + MOVING:
             with self.subTest(speed=repr(speed)):
                 self.fresh()
                 o = self.guidance(speed)
-                moving = speed != 0.0
-                self.assertEqual(o.blink_active, moving)
-                self.assertEqual(o.disp_limit, 40.0 if moving else 120.0)
+                forward = speed > 0.0
+                self.assertEqual(o.blink_active, forward)
+                self.assertEqual(o.disp_limit, 40.0 if forward else 120.0)
+
+    def test_Z_reverse_shows_neither_red_nor_blue(self):
+        """[Owner 2026-12-02] reversing: a lower limit ahead (moving away from it) gives no red and a tail wait gives no blue; the candidates are still computed (dbg_red /
+        dbg_blue), only the display is plain. The same tail wait forward blinks the blue (control)."""
+        for speed in (MIN_NEG, -0.0001, -5.0, -30.0):
+            with self.subTest(case="red", speed=repr(speed)):
+                self.fresh()
+                o = self.guidance(speed)
+                self.assertEqual(o.dbg_red, "40.0")
+                self.assertFalse(o.blink_active)
+                self.assertEqual(o.disp_limit, 120.0)
+            with self.subTest(case="blue", speed=repr(speed)):
+                self.fresh()
+                o = self.tail_wait(speed)
+                self.assertNotEqual(o.dbg_blue, "None")
+                self.assertFalse(o.blink_active)
+                self.assertEqual(o.disp_limit, 45.0)
+            with self.subTest(case="blue forward control", speed=repr(-speed)):
+                self.fresh()
+                o = self.tail_wait(-speed)
+                self.assertTrue(o.blink_active)
+                self.assertEqual(o.disp_limit, 90.0)
 
     def test_Z_blink_dbg_red_is_computed_at_every_speed(self):
         """[guard] the guidance candidates themselves do not depend on the gate: the warning for the 40 km/h section is found at a standstill too."""
@@ -646,7 +689,7 @@ class F_SourcePinsAndInventory(unittest.TestCase):
 
     def test_Z_pin_scoring_logic_has_no_0_1_speed_test_left(self):
         self.assertNotIn("self.bve_speed > 0.1", self.scoring)
-        self.assertIn("    if self.bve_speed != 0.0:\n        if active_red:", self.scoring.replace("\r\n", "\n"))
+        self.assertIn("    if self.bve_speed > 0.0:\n        if active_red:", self.scoring.replace("\r\n", "\n"))
 
     def test_Z_pin_the_speed_is_read_without_any_rounding_or_normalisation(self):
         for text in (self.main, self.network):

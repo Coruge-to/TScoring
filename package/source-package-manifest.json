@@ -97,7 +97,7 @@
     {"set": "python", "path": "pseudo_turnback_contract.py", "blob_sha256": "A85E49C4980818DC84FBE68EB73D51877781314C2616DDF1503268D8833E21E4", "blob_size": 4198, "blob_eol": "lf"},
     {"set": "python", "path": "pseudo_turnback_machine.py", "blob_sha256": "D3440A69BC83BA5FB27F4EB4029C2712796B66E8B4EECF3647E5748151EB8CC1", "blob_size": 24005, "blob_eol": "lf"},
     {"set": "python", "path": "route_pairset.py", "blob_sha256": "B3BDDEA71BDEA7850CE785DF13D42A8FABB29FE4B5B373A5089CA57547D8C695", "blob_size": 16462, "blob_eol": "lf"},
-    {"set": "python", "path": "scoring_logic.py", "blob_sha256": "E5CC4359C76C1CAEDD182B5FEDFC066737ADA1FE8B60FE80DA7CC4C0BA953754", "blob_size": 153268, "blob_eol": "lf"},
+    {"set": "python", "path": "scoring_logic.py", "blob_sha256": "3E4FD4AB36C79F67C5A450FA3147135CD6BA93A0245615A65B34147243D7CEB9", "blob_size": 153624, "blob_eol": "lf"},
     {"set": "python", "path": "scoring_settings.py", "blob_sha256": "4A96A29D7BACCC75D6EC7B9D253EF9999AE62E51AD9C74FBFF2D21EAB5B8DD87", "blob_size": 4663, "blob_eol": "lf"},
     {"set": "python", "path": "speed_limit_probe.py", "blob_sha256": "180B531A2ED36B93D270884EE9277C48E7EE88EBD9AC99F967E563360CB23096", "blob_size": 6790, "blob_eol": "lf"},
     {"set": "python", "path": "station_identity.py", "blob_sha256": "4D0E6E5A5AACF93D379735F485AEC66FC48C8F0F0C5B04805DC86CAB230BE3B5", "blob_size": 44027, "blob_eol": "lf"},
@@ -142,5 +142,5 @@
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryContract.cs", "blob_sha256": "D5E4AAB343C9BB6145CDFDE9226C1871BDDAD1D4EAE503D368C5841922D966D8", "blob_size": 9030, "blob_eol": "lf"},
     {"set": "shared", "path": "TsScoringPlugin/Handshake/Telemetry/Shared/TelemetryDirectoryReader.cs", "blob_sha256": "9D6C47493457FD840E8CA5186C8E16181F0B5CF85C10721087C9098DD6644680", "blob_size": 6615, "blob_eol": "lf"}
   ],
-  "fingerprint": "A0D8EB37FAAE35B864F1CF03912B82AB6F2761B2BE5A951E0F3620CBCF5E0C56"
+  "fingerprint": "8DC352F64F7D2EDFA114545AB38EA07A9901956D1BA5544C6E2B0DA8ACBE8E90"
 }
