@@ -223,7 +223,9 @@ try {
     $lockStream.Dispose()
     LogW $cLog 'B' 'L3_AFTER_LOCK' ''
     $l3 = ReadLog $pLock
-    Check 'L3 missing folder: 40 writes, no exception, no file created' (($failures -eq 0) -and (-not (Test-Path (Join-Path $testDir 'no'))))
+    # (on purpose, Owner 2026-12-02: the log folder is created when it is missing) a missing folder is created by the first write: still no exception, and all 40 lines are in the file
+    $l3m = @(if (Test-Path -LiteralPath $dirMissing) { ReadLog $dirMissing })
+    Check 'L3 missing folder: 40 writes, no exception, the folder is created and holds all 40 lines (folder 2026-12-02)' (($failures -eq 0) -and (@($l3m | Where-Object { $_ -match 'L3_MISSING_DIR' }).Count -eq 40))
     Check 'L3 exclusively locked file: 30 writes, no exception' ($failures -eq 0)
     Check 'L3 after the lock is released logging resumes and reports how many lines were dropped' ((($l3 -join "`n") -match 'L3_AFTER_LOCK.*droppedBefore=\d+') -and (($l3 -join "`n") -notmatch 'L3_WHILE_LOCKED'))
     $dirPath = Join-Path $testDir 'a-directory.log'; New-Item -ItemType Directory -Force $dirPath | Out-Null
