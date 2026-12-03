@@ -1,6 +1,6 @@
 {
  "schema": "ts-artifact-baselines/1",
- "updated": "2026-11-18",
+ "updated": "2026-12-03",
  "note": "The single source of truth for the deployed TScoring artifact baselines. Raised only through package/baseline_check.py (plan -> promote). TelemetryA is also governed by artifact_guard.py (capability ledger).",
  "artifacts": [
   {
@@ -10,11 +10,11 @@
     "C:\\Users\\Public\\Documents\\BveEx\\2.0\\Extensions\\TScoring.TelemetryB.dll"
    ],
    "baseline": {
-    "sha256": "8097D3284D283305543D00E9CDFE93E12461155AD98AC375834F700C19AAD919",
-    "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
-    "promotedAt": "2026-11-18",
-    "size": 214528,
-    "evidence": "Live PASS 2026-11-18 (Current 137M 12/12, Iida 25/25; Legacy 920T 10/10; 0 new WER/dump): s05-settle100-h1-promotion-v1-20261118/09-live-results.md; pushed 124a5c3, remote verified"
+    "sha256": "6BDB7BF743748A0F4D2AF544D0E5C6DF917FE05C2D3498517BA62653A3B54B97",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "promotedAt": "2026-12-03",
+    "size": 216576,
+    "evidence": "Deployed 2026-12-03 20:24:47 (all 6 locations SHA-verified, deploy-ledger.txt in Handoff log-retention-deploy-20261203); live 2026-12-03: auto-drive run 6401 (BVE5 Legacy) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start; 2 clean-root builds of eaad8fe match"
    },
    "rollback": [
     {
@@ -22,9 +22,15 @@
      "sourceCommit": "cfb66e1d10e0f6b254796a3e09705628cabdef75",
      "promotedAt": "2026-11-16",
      "note": "previous baseline (ordinary rollback target)"
+    },
+    {
+     "sha256": "8097D3284D283305543D00E9CDFE93E12461155AD98AC375834F700C19AAD919",
+     "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
+     "promotedAt": "2026-11-18",
+     "note": "previous baseline (ordinary rollback target)"
     }
    ],
-   "fingerprint": "baselines/TScoring.TelemetryB.dll.8097D328.strings",
+   "fingerprint": "baselines/TScoring.TelemetryB.dll.6BDB7BF7.strings",
    "pair": "Current"
   },
   {
@@ -34,11 +40,11 @@
     "C:\\Users\\Public\\Documents\\BveEx\\2.0\\Extensions\\TScoring.BridgeB.dll"
    ],
    "baseline": {
-    "sha256": "D6388696BAD51F03549E47ED44604B9C57D7344CEEA17EC20C48CC26CD6C40BF",
-    "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
-    "promotedAt": "2026-11-18",
-    "size": 61952,
-    "evidence": "Live PASS 2026-11-18 (Current 137M 12/12, Iida 25/25; Legacy 920T 10/10; 0 new WER/dump): s05-settle100-h1-promotion-v1-20261118/09-live-results.md; pushed 124a5c3, remote verified"
+    "sha256": "663E41A2EDA5C564B8BA829B380246DF3701EABA3777B571DFCD368766D84409",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "promotedAt": "2026-12-03",
+    "size": 65024,
+    "evidence": "Deployed 2026-12-03 20:24:47 (all 6 locations SHA-verified, deploy-ledger.txt in Handoff log-retention-deploy-20261203); live 2026-12-03: auto-drive run 6401 (BVE5 Legacy) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start; 2 clean-root builds of eaad8fe match"
    },
    "rollback": [
     {
@@ -46,9 +52,15 @@
      "sourceCommit": "cfb66e1d10e0f6b254796a3e09705628cabdef75",
      "promotedAt": "2026-11-16",
      "note": "previous baseline (ordinary rollback target)"
+    },
+    {
+     "sha256": "D6388696BAD51F03549E47ED44604B9C57D7344CEEA17EC20C48CC26CD6C40BF",
+     "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
+     "promotedAt": "2026-11-18",
+     "note": "previous baseline (ordinary rollback target)"
     }
    ],
-   "fingerprint": "baselines/TScoring.BridgeB.dll.D6388696.strings",
+   "fingerprint": "baselines/TScoring.BridgeB.dll.663E41A2.strings",
    "pair": "Current"
   },
   {
@@ -58,11 +70,11 @@
     "C:\\Users\\Public\\Documents\\BveEx\\Legacy\\Extensions\\TScoring.TelemetryA.dll"
    ],
    "baseline": {
-    "sha256": "3FB6D2A2689DA498C870BBA4026F6E3FBE52CE80B67A1FC40241F684C04F209A",
-    "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
-    "promotedAt": "2026-11-18",
-    "size": 184320,
-    "evidence": "Live PASS 2026-11-18 (Current 137M 12/12, Iida 25/25; Legacy 920T 10/10; 0 new WER/dump): s05-settle100-h1-promotion-v1-20261118/09-live-results.md; pushed 124a5c3, remote verified"
+    "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "promotedAt": "2026-12-03",
+    "size": 187392,
+    "evidence": "Deployed 2026-12-03 20:24:47 (all 6 locations SHA-verified, deploy-ledger.txt in Handoff log-retention-deploy-20261203); live 2026-12-03: auto-drive run 6401 (BVE5 Legacy) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start; 2 clean-root builds of eaad8fe match"
    },
    "rollback": [
     {
@@ -70,9 +82,15 @@
      "sourceCommit": "cfb66e1d10e0f6b254796a3e09705628cabdef75",
      "promotedAt": "2026-11-16",
      "note": "previous baseline (ordinary rollback target)"
+    },
+    {
+     "sha256": "3FB6D2A2689DA498C870BBA4026F6E3FBE52CE80B67A1FC40241F684C04F209A",
+     "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
+     "promotedAt": "2026-11-18",
+     "note": "previous baseline (ordinary rollback target)"
     }
    ],
-   "fingerprint": "baselines/TScoring.TelemetryA.dll.3FB6D2A2.strings",
+   "fingerprint": "baselines/TScoring.TelemetryA.dll.2A219B88.strings",
    "pair": "Legacy"
   },
   {
@@ -82,11 +100,11 @@
     "C:\\Users\\Public\\Documents\\BveEx\\Legacy\\Extensions\\TScoring.BridgeA.dll"
    ],
    "baseline": {
-    "sha256": "E21DAA52791B34763FD7AB5806F31973F9D9B220D7B4446BC3C35E6DF0DD0621",
-    "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
-    "promotedAt": "2026-11-18",
-    "size": 61440,
-    "evidence": "Live PASS 2026-11-18 (Current 137M 12/12, Iida 25/25; Legacy 920T 10/10; 0 new WER/dump): s05-settle100-h1-promotion-v1-20261118/09-live-results.md; pushed 124a5c3, remote verified"
+    "sha256": "76A2ED469ABC4C6F30FD14AB7DB1EECD2C7E5DC52649AEE2F631ED7A07632DE8",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "promotedAt": "2026-12-03",
+    "size": 64512,
+    "evidence": "Deployed 2026-12-03 20:24:47 (all 6 locations SHA-verified, deploy-ledger.txt in Handoff log-retention-deploy-20261203); live 2026-12-03: auto-drive run 6401 (BVE5 Legacy) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start; 2 clean-root builds of eaad8fe match"
    },
    "rollback": [
     {
@@ -94,9 +112,15 @@
      "sourceCommit": "cfb66e1d10e0f6b254796a3e09705628cabdef75",
      "promotedAt": "2026-11-16",
      "note": "previous baseline (ordinary rollback target)"
+    },
+    {
+     "sha256": "E21DAA52791B34763FD7AB5806F31973F9D9B220D7B4446BC3C35E6DF0DD0621",
+     "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
+     "promotedAt": "2026-11-18",
+     "note": "previous baseline (ordinary rollback target)"
     }
    ],
-   "fingerprint": "baselines/TScoring.BridgeA.dll.E21DAA52.strings",
+   "fingerprint": "baselines/TScoring.BridgeA.dll.76A2ED46.strings",
    "pair": "Legacy"
   },
   {
@@ -107,19 +131,25 @@
     "C:\\Program Files (x86)\\mackoy\\BveTs5\\Input Devices\\TScoring.InputDevice.dll"
    ],
    "baseline": {
-    "sha256": "0EA518A05AF821295D2BBC487190F91629D21ECE04DFEEC4A35CD72456E4E4D2",
-    "sourceCommit": "7261ebb273de94435b13c9a56b09a42195995229",
-    "promotedAt": "2026-11-16",
-    "size": 97280,
-    "evidence": "case C (Caller requests the Python start at the first ScenarioOpened), Owner live acceptance; both Input Devices folders hold the same file"
+    "sha256": "B998E717098AC17A92C6C13FDE652B8251B8F3DF54DD9BD5DB94EA3E617767E7",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "promotedAt": "2026-12-03",
+    "size": 104960,
+    "evidence": "Deployed 2026-12-03 20:24:47 (all 6 locations SHA-verified, deploy-ledger.txt in Handoff log-retention-deploy-20261203); live 2026-12-03: auto-drive run 6401 (BVE5 Legacy) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start; 2 clean-root builds of eaad8fe match"
    },
    "rollback": [
     {
      "sha256": "0C39B182 (full SHA not stored; previous baseline before case C, kit backup)",
      "note": "ordinary rollback target (caller-early-start-v1 kit backup)"
+    },
+    {
+     "sha256": "0EA518A05AF821295D2BBC487190F91629D21ECE04DFEEC4A35CD72456E4E4D2",
+     "sourceCommit": "7261ebb273de94435b13c9a56b09a42195995229",
+     "promotedAt": "2026-11-16",
+     "note": "previous baseline (ordinary rollback target)"
     }
    ],
-   "fingerprint": "baselines/TScoring.InputDevice.dll.0EA518A0.strings"
+   "fingerprint": "baselines/TScoring.InputDevice.dll.B998E717.strings"
   }
  ]
 }

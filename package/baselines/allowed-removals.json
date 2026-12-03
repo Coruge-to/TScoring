@@ -1,12 +1,145 @@
 {
-    "schema":  "ts-allowed-removals/1",
-    "allowed":  [
-                    {
-                        "ownerRef":  "Owner 2026-11-18 (H-1 promotion with settle 100 ms)",
-                        "reason":  "H-1 (addc290): the timer callback Heartbeat that read BVE state from the thread-pool thread was replaced by ComposeHeartbeat + event-driven flags (heartbeatScenarioActive, lastTick)",
-                        "sourceCommit":  "addc290b7797c22325875773bd9f8cbe25852947",
-                        "artifact":  "TScoring.TelemetryB.dll",
-                        "string":  "n:Heartbeat"
-                    }
-                ]
+    "schema": "ts-allowed-removals/1",
+    "allowed": [
+        {
+            "ownerRef": "Owner 2026-11-18 (H-1 promotion with settle 100 ms)",
+            "reason": "H-1 (addc290): the timer callback Heartbeat that read BVE state from the thread-pool thread was replaced by ComposeHeartbeat + event-driven flags (heartbeatScenarioActive, lastTick)",
+            "sourceCommit": "addc290b7797c22325875773bd9f8cbe25852947",
+            "artifact": "TScoring.TelemetryB.dll",
+            "string": "n:Heartbeat"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): still in the source (ObservationLog.FolderName); the #Strings heap now stores it as the tail of the new name LogFolderName, so the regex sees only n:LogFolderName",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.InputDevice.dll",
+            "string": "n:FolderName"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): as InputDevice: tail of the new n:LogFolderName",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.BridgeB.dll",
+            "string": "n:FolderName"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): as InputDevice: tail of the new n:LogFolderName",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.BridgeA.dll",
+            "string": "n:FolderName"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): Interlocked.Exchange is still used; the heap stores it as the tail of the new n:CompareExchange (log retention clean-up guard)",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.InputDevice.dll",
+            "string": "n:Exchange"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): JumpWire.Words is still in the source; tail of the new n:AbnormalWords",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryB.dll",
+            "string": "n:Words"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): JumpWire.Words is still in the source; tail of the new n:AbnormalWords / n:AbnormalNameWords",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:Words"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint false positive (string-heap tail merge): LegacyScoringProbe.Clean is still in the source; tail of the new n:RunEndClean",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:Clean"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:CX1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:Kj1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:RV1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:aj1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:ci1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:vD1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:v_1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:wV1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:wk1jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "n:y11jI"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the IL / blob heap that matched the pattern (no identifier or literal of that text in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryA.dll",
+            "string": "s:*$4&6';(B,D<H>V@WC]DfEgFkHnPr\\s^w_"
+        },
+        {
+            "ownerRef": "Owner 2026-12-03 ~20:45 (log retention baseline promotion OK)",
+            "reason": "fingerprint noise: a byte run of the blob heap read as UTF-16 (no such literal in the source); it moved with the code layout",
+            "sourceCommit": "1a28cd99b316068f976b0461e0b7b3d766c0b4ac",
+            "artifact": "TScoring.TelemetryB.dll",
+            "string": "s:4!7\"8%9*:<;?"
+        }
+    ]
 }

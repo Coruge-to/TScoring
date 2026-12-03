@@ -15,9 +15,9 @@
     "note": "OD-X11 v2 (Owner 2026-11-15): the formal TelemetryA has the Legacy Jump execution ON. Jump OFF is a diagnostic / comparison build only and is never a formal candidate, deployed under the formal name or promoted."
   },
   "baseline": {
-    "sha256": "3FB6D2A2689DA498C870BBA4026F6E3FBE52CE80B67A1FC40241F684C04F209A",
-    "sourceCommit": "124a5c31e59834cc1fc4b897c23e0c47ca0dc09a",
-    "sizeBytes": 184320,
+    "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+    "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+    "sizeBytes": 187392,
     "capabilities": {
       "legacyJumpExec": true,
       "executionCompiledIn": true,
@@ -30,8 +30,8 @@
         "PseudoTurnbackPairCodec"
       ]
     },
-    "promotedAt": "2026-11-18T02:01:02Z",
-    "closeRef": "Owner approved 100 ms 2026-11-18, pushed 124a5c3, remote verified; Live (automated, 2026-11-18, handoff s05-settle100-h1-promotion-v1-20261118\\09-live-results.md): Current 137M 12/12 + Iida 25/25, Legacy 920T 10/10 paused-F5, 0 new WER/dump, tickInGen=0 for every paused-F5 establishment."
+    "promotedAt": "2026-12-03T11:50:00Z",
+    "closeRef": "Owner approved the baseline promotion 2026-12-03; 1a28cd9 + eaad8fe pushed (remote verified 14:55); Live (automated, 2026-12-03): auto-drive run 6401 (BVE5, Legacy pair) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start (20:31); Current/Legacy runs since then without TScoring faults"
   },
   "history": [
     {
@@ -320,6 +320,102 @@
       },
       "evidence": "Owner approved 100 ms 2026-11-18, pushed 124a5c3, remote verified; Live (automated, 2026-11-18, handoff s05-settle100-h1-promotion-v1-20261118\\09-live-results.md): Current 137M 12/12 + Iida 25/25, Legacy 920T 10/10 paused-F5, 0 new WER/dump, tickInGen=0 for every paused-F5 establishment.",
       "at": "2026-11-18T02:01:02Z"
+    },
+    {
+      "stage": "build",
+      "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+      "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+      "capabilities": {
+        "legacyJumpExec": true,
+        "executionCompiledIn": true,
+        "jumpCapabilityAdvertised": true,
+        "featureBits": 7,
+        "buildRole": "Formal",
+        "tokens": [
+          "ACCELZ",
+          "PTPAIR",
+          "PseudoTurnbackPairCodec"
+        ]
+      },
+      "evidence": "log retention (1a28cd9 + test eaad8fe): Build-Formal-TelemetryA.ps1, 2 clean roots 2A219B88, guard ACCEPT",
+      "at": "2026-12-03T11:05:00Z"
+    },
+    {
+      "stage": "accept",
+      "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+      "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+      "capabilities": {
+        "legacyJumpExec": true,
+        "executionCompiledIn": true,
+        "jumpCapabilityAdvertised": true,
+        "featureBits": 7,
+        "buildRole": "Formal",
+        "tokens": [
+          "ACCELZ",
+          "PTPAIR",
+          "PseudoTurnbackPairCodec"
+        ]
+      },
+      "evidence": "log retention: regression 2026-12-03 (Handoff log-retention-gates-20261203: Python S1 0 fail; PS fails only against the old deployed DLLs, pass with candidates). (pre-deploy accept)",
+      "at": "2026-12-03T11:20:00Z"
+    },
+    {
+      "stage": "deploy",
+      "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+      "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+      "capabilities": {
+        "legacyJumpExec": true,
+        "executionCompiledIn": true,
+        "jumpCapabilityAdvertised": true,
+        "featureBits": 7,
+        "buildRole": "Formal",
+        "tokens": [
+          "ACCELZ",
+          "PTPAIR",
+          "PseudoTurnbackPairCodec"
+        ]
+      },
+      "evidence": "deployed with the 5 other files by deploy-log-retention.ps1 (admin, Owner) 2026-12-03 20:24:47, backup-old SHA-verified",
+      "at": "2026-12-03T11:24:47Z"
+    },
+    {
+      "stage": "accept",
+      "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+      "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+      "capabilities": {
+        "legacyJumpExec": true,
+        "executionCompiledIn": true,
+        "jumpCapabilityAdvertised": true,
+        "featureBits": 7,
+        "buildRole": "Formal",
+        "tokens": [
+          "ACCELZ",
+          "PTPAIR",
+          "PseudoTurnbackPairCodec"
+        ]
+      },
+      "evidence": "Live (automated, 2026-12-03): auto-drive run 6401 (BVE5, Legacy pair) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start (20:31); Current/Legacy runs since then without TScoring faults",
+      "at": "2026-12-03T11:40:00Z"
+    },
+    {
+      "stage": "promote",
+      "sha256": "2A219B881C4BCB14AC03E35ACC3B014116ACFECBC1970AA9DAEEC94176FA75C6",
+      "sourceCommit": "eaad8fea6be1ddbd505822f04f508c85d544f759",
+      "capabilities": {
+        "legacyJumpExec": true,
+        "executionCompiledIn": true,
+        "jumpCapabilityAdvertised": true,
+        "featureBits": 7,
+        "buildRole": "Formal",
+        "tokens": [
+          "ACCELZ",
+          "PTPAIR",
+          "PseudoTurnbackPairCodec"
+        ]
+      },
+      "evidence": "Owner approved the baseline promotion 2026-12-03; 1a28cd9 + eaad8fe pushed (remote verified 14:55); Live (automated, 2026-12-03): auto-drive run 6401 (BVE5, Legacy pair) after the deploy wrote its logs to Downloads\\TScoring-Logs and the clean-run logs were removed at the next BVE start (20:31); Current/Legacy runs since then without TScoring faults",
+      "at": "2026-12-03T11:50:00Z",
+      "ownerApproval": "Owner 2026-12-03 ~20:45 (baseline promotion OK)"
     }
   ],
   "rollbackAssets": [
